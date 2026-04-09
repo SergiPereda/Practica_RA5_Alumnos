@@ -4,6 +4,7 @@
  */
 package View;
 
+import static Controller.Controller.alumnos;
 import static Controller.Controller.eliminarAlumno;
 import Model.Alumno;
 import Model.AlumnoException;
@@ -18,10 +19,19 @@ public class Eliminar extends javax.swing.JDialog {
     /**
      * Creates new form EliminarAlumno
      */
+    
+    public void actualizarArea(){
+        String alumnosDatos = "";
+        for(Alumno alu : alumnos)
+            alumnosDatos = alumnosDatos.concat(alu.toString());
+        areaC.setText(alumnosDatos);
+    }
+    
     public Eliminar(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         setTitle("Eliminar alumno");
+        actualizarArea();
     }
 
     /**
@@ -40,12 +50,12 @@ public class Eliminar extends javax.swing.JDialog {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
-        jScrollPane3 = new javax.swing.JScrollPane();
-        ListaC = new javax.swing.JTextPane();
         jLabel3 = new javax.swing.JLabel();
         finPrograma = new javax.swing.JButton();
         eliminar = new javax.swing.JButton();
         dniC = new javax.swing.JTextField();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        areaC = new javax.swing.JTextArea();
 
         jTextArea1.setColumns(20);
         jTextArea1.setRows(5);
@@ -64,9 +74,6 @@ public class Eliminar extends javax.swing.JDialog {
 
         jLabel7.setText("DNI:");
 
-        ListaC.setEditable(false);
-        jScrollPane3.setViewportView(ListaC);
-
         jLabel3.setText("Lista de alumnos:");
 
         finPrograma.setText("Cancelar");
@@ -82,6 +89,11 @@ public class Eliminar extends javax.swing.JDialog {
                 eliminarActionPerformed(evt);
             }
         });
+
+        areaC.setEditable(false);
+        areaC.setColumns(20);
+        areaC.setRows(5);
+        jScrollPane4.setViewportView(areaC);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -103,7 +115,7 @@ public class Eliminar extends javax.swing.JDialog {
                         .addComponent(finPrograma)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(eliminar))
-                    .addComponent(jScrollPane3))
+                    .addComponent(jScrollPane4))
                 .addContainerGap(31, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -113,9 +125,9 @@ public class Eliminar extends javax.swing.JDialog {
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel3)
-                .addGap(4, 4, 4)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(1, 1, 1)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -136,17 +148,18 @@ public class Eliminar extends javax.swing.JDialog {
 
     private void eliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eliminarActionPerformed
         // TODO add your handling code here:
-        Alumno alu = new Alumno(dniC.getText());
-        try {
-            if (!dniC.getText().isEmpty()) {
-                eliminarAlumno(alu.getDni());
-                JOptionPane.showMessageDialog(this, alu.getNombre() + " eliminado correctamente.", "Java", JOptionPane.INFORMATION_MESSAGE);             
-            } else {
-                JOptionPane.showMessageDialog(this, "Los campos no pueden estar vacíos", "Java", JOptionPane.WARNING_MESSAGE);                
+        if (!dniC.getText().isEmpty()) {
+            Alumno alu = new Alumno(dniC.getText());
+            try {
+                eliminarAlumno(alu);
+                JOptionPane.showMessageDialog(this,"Alumno con DNI: " + alu.getDni() + " eliminado correctamente.", "Java", JOptionPane.INFORMATION_MESSAGE);
+                actualizarArea();
+                dniC.setText(null);
+            } catch (AlumnoException ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Java", JOptionPane.ERROR_MESSAGE);
             }
-        } catch (AlumnoException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage(), "Java", JOptionPane.ERROR_MESSAGE);
-
+        } else {
+            JOptionPane.showMessageDialog(this, "Los campos no pueden estar vacíos", "Java", JOptionPane.WARNING_MESSAGE);
         }
     }//GEN-LAST:event_eliminarActionPerformed
 
@@ -194,7 +207,7 @@ public class Eliminar extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JTextPane ListaC;
+    private javax.swing.JTextArea areaC;
     private javax.swing.JTextField dniC;
     private javax.swing.JButton eliminar;
     private javax.swing.JButton finPrograma;
@@ -204,7 +217,7 @@ public class Eliminar extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JTextArea jTextArea1;
     private javax.swing.JTextArea jTextArea2;
     // End of variables declaration//GEN-END:variables

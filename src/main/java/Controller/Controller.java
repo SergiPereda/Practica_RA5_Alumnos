@@ -20,7 +20,7 @@ public class Controller {
         if (!alumnos.contains(alu)) {
             alumnos.add(alu);          
         } else {
-            throw new AlumnoException (alu.getNombre() + " ya existe en el programa, prueba con otro nombre.");
+            throw new AlumnoException ("Ya existe un alumno con DNI " + alu.getDni() + " en el programa, prueba con otro nombre.");
         }
     }
     
@@ -32,11 +32,11 @@ public class Controller {
         }     
     }
     
-    public static void eliminarAlumno(String dni) throws AlumnoException {
-        if (alumnos.contains(dni)) {
-            alumnos.remove(dni);
+    public static void eliminarAlumno(Alumno alu) throws AlumnoException {
+        if (alumnos.contains(alu)) {
+            alumnos.remove(alu);
         } else {
-            throw new AlumnoException(dni + " No existe o se ha eliminado. Pruebe con otros digitos.");
+            throw new AlumnoException(alu.getDni() + " No existe o se ha eliminado. Pruebe con otros digitos.");
         }
     }
     

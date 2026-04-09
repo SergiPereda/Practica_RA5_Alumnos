@@ -168,22 +168,22 @@ public class Agregar extends javax.swing.JDialog {
 
     private void guardarCambiosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_guardarCambiosActionPerformed
         // TODO add your handling code here:
-        Alumno alu = new Alumno(nombreC.getText(), apellidoC.getText(), (Integer)edadC.getValue(), cursoC.getText(), dniC.getText());
-        try {
-            if (!nombreC.getText().isEmpty()) {
+        if (!dniC.getText().isEmpty()) {
+            Alumno alu = new Alumno(nombreC.getText(), apellidoC.getText(), (Integer) edadC.getValue(), cursoC.getText(), dniC.getText());
+            try {
                 agregarAlumno(alu);
+                Controller.File.lecturaFichero();
                 JOptionPane.showMessageDialog(this, nombreC.getText() + " registrado correctamente.", "Java", JOptionPane.INFORMATION_MESSAGE);
                 nombreC.setText(null);
                 apellidoC.setText(null);
                 edadC.setValue(16);
                 cursoC.setText(null);
-                dniC.setText(null);               
-            } else {
-                JOptionPane.showMessageDialog(this, "Los campos no pueden estar vacíos", "Java", JOptionPane.WARNING_MESSAGE);                
+                dniC.setText(null);
+            } catch (AlumnoException ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Java", JOptionPane.ERROR_MESSAGE);
             }
-        } catch (AlumnoException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage(), "Java", JOptionPane.ERROR_MESSAGE);
-
+        } else {
+            JOptionPane.showMessageDialog(this, "Es obligatorio introducir el DNI", "Java", JOptionPane.WARNING_MESSAGE);
         }
     }//GEN-LAST:event_guardarCambiosActionPerformed
 

@@ -5,6 +5,7 @@
 package View;
 
 import Controller.File;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -20,6 +21,7 @@ public class Main extends javax.swing.JFrame {
         setTitle("Gestion de alumnos");
         setLocationRelativeTo(null);
         setResizable(false);
+        File.escrituraFichero();
         File.lecturaFichero();
         
     }
@@ -160,9 +162,14 @@ public class Main extends javax.swing.JFrame {
 
     private void mostrarAlumnoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mostrarAlumnoActionPerformed
         // TODO add your handling code here:
-        Lista lista = new Lista(this,true);
-        lista.setLocationRelativeTo(null);
-        lista.setVisible(true);
+        if (!Controller.Controller.alumnos.isEmpty()) {
+            Lista lista = new Lista(this,true);
+            lista.setLocationRelativeTo(null);
+            lista.setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(this, "La lista está vacía", "Java", JOptionPane.WARNING_MESSAGE);
+        }
+        
     }//GEN-LAST:event_mostrarAlumnoActionPerformed
 
     /**
